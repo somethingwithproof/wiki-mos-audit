@@ -35,6 +35,9 @@ try:
 except ImportError:  # pragma: no cover
     mwparserfromhell = None
 
+_API_FAILED = 'API request failed.'
+_API_RETRY = 'Retry later or rerun with stable API/network connectivity.'
+
 # pythoncoder and asilvering both caught these -- never again
 AI_OVERATTRIBUTION_RE = re.compile(
     r'\b[Aa]n?\s+\d{4}\s+'
@@ -266,8 +269,8 @@ def _lookup[T](
             severity='low',
             section='global',
             message=f'The {check} check could not complete due to API/network error.',
-            evidence=str(exc)[:120] or 'API request failed.',
-            suggestion='Retry later or rerun with stable API/network connectivity.',
+            evidence=str(exc)[:120] or _API_FAILED,
+            suggestion=_API_RETRY,
         ))
         return None
 
@@ -1121,8 +1124,8 @@ def audit_mos(
                 severity='low',
                 section='global',
                 message='Orphan-link check could not complete due to API/network error.',
-                evidence=str(exc)[:120] or 'API request failed.',
-                suggestion='Retry later or rerun with stable API/network connectivity.',
+                evidence=str(exc)[:120] or _API_FAILED,
+                suggestion=_API_RETRY,
             ))
 
     # potential backlinks: who talks about us but doesn't link?
@@ -1148,8 +1151,8 @@ def audit_mos(
                 severity='low',
                 section='global',
                 message='Potential-backlinks check could not complete due to API/network error.',
-                evidence=str(exc)[:120] or 'API request failed.',
-                suggestion='Retry later or rerun with stable API/network connectivity.',
+                evidence=str(exc)[:120] or _API_FAILED,
+                suggestion=_API_RETRY,
             ))
 
     # filter by disabled checks and minimum severity from config
