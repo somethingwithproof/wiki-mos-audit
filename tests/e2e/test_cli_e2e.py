@@ -57,7 +57,7 @@ def test_offline_with_file(tmp_path: Path) -> None:
         "'''Test''' is a test.\n\n== Section ==\nContent.\n\n"
         '[[Category:Test]]\n[[Category:Examples]]\n'
     )
-    result = _run('Test', '--wikitext-file', str(wikitext_file), '--json')
+    result = _run('Test', '--offline', '--wikitext-file', str(wikitext_file), '--json')
     assert result.returncode == 0
     data = json.loads(result.stdout)
     assert 'score' in data
@@ -69,7 +69,7 @@ def test_quiet_returns_no_stdout(tmp_path: Path) -> None:
     wikitext_file.write_text(
         "'''Test''' is a test.\n\n[[Category:Test]]\n[[Category:Examples]]\n"
     )
-    result = _run('Test', '--wikitext-file', str(wikitext_file), '--quiet')
+    result = _run('Test', '--offline', '--wikitext-file', str(wikitext_file), '--quiet')
     assert result.returncode == 0
     assert result.stdout.strip() == ''
 
@@ -79,7 +79,7 @@ def test_verbose_prints_checks_to_stderr(tmp_path: Path) -> None:
     wikitext_file.write_text(
         "'''Test''' is a test.\n\n[[Category:Test]]\n[[Category:Examples]]\n"
     )
-    result = _run('Test', '--wikitext-file', str(wikitext_file), '--verbose')
+    result = _run('Test', '--offline', '--wikitext-file', str(wikitext_file), '--verbose')
     assert result.returncode == 0
     # --verbose prints "check: <name>" lines to stderr
     assert 'check:' in result.stderr
@@ -94,7 +94,7 @@ def test_dry_run_with_add_maintenance_tags(tmp_path: Path) -> None:
         '[[Category:Test]]\n[[Category:Examples]]\n'
     )
     result = _run(
-        'Test', '--wikitext-file', str(wikitext_file),
+        'Test', '--offline', '--wikitext-file', str(wikitext_file),
         '--add-maintenance-tags', '--dry-run',
     )
     assert result.returncode == 0
@@ -126,7 +126,7 @@ def test_json_output_is_valid_json(tmp_path: Path) -> None:
     wikitext_file = tmp_path / 'article.txt'
     fixture = PROJECT_ROOT / 'fixtures' / 'sample_article.txt'
     wikitext_file.write_text(fixture.read_text(encoding='utf-8'))
-    result = _run('Cascade Range', '--wikitext-file', str(wikitext_file), '--json')
+    result = _run('Cascade Range', '--offline', '--wikitext-file', str(wikitext_file), '--json')
     assert result.returncode == 0
     data = json.loads(result.stdout)
     assert data['title'] == 'Cascade Range'

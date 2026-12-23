@@ -4,10 +4,13 @@
 """Unit tests for wiki_mos_audit.audit -- helpers and every audit_mos() check."""
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+import http.client
+import urllib.error
+from unittest.mock import MagicMock, patch
 
 import pytest
 
+from wiki_mos_audit.api import WikipediaApiClient
 from wiki_mos_audit.audit import (
     _extract_category_names,
     _extract_wikilink_targets,
@@ -21,6 +24,7 @@ from wiki_mos_audit.audit import (
     strip_markup,
     template_names_from_wikitext,
 )
+from wiki_mos_audit.config import AuditConfig
 
 
 @pytest.fixture
@@ -2001,3 +2005,55 @@ class TestRegexFallbackPath:
         wikitext = _categorized("[[Mercury]] the planet.")
         report = audit_mos("Subject", wikitext, client=mock_client)
         assert "disambiguation-links" in _issue_ids(report)
+
+
+class TestFailedLookups:
+    @pytest.mark.parametrize('failure', [
+        urllib.error.URLError('down'),
+        http.client.RemoteDisconnected('dropped'),
+        ConnectionResetError('reset'),
+        http.client.IncompleteRead(b'cut'),
+    ])
+    def test_each_failed_lookup_is_reported_and_the_audit_finishes(self, failure: Exception) -> None:
+        client = WikipediaApiClient()
+        with patch.object(WikipediaApiClient, '_request', side_effect=failure):
+            ids = _issue_ids(audit_mos(
+                'Subject', _categorized('[[Mercury]] is here.'),
+                client=client, check_orphan=True, check_backlinks=True,
+            ))
+        assert {
+            'red-links-check-unavailable',
+            'red-categories-check-unavailable',
+            'disambiguation-links-check-unavailable',
+            'orphan-check-unavailable',
+            'backlinks-check-unavailable',
+        } <= set(ids)
+        assert not {'red-links', 'red-categories', 'disambiguation-links'} & set(ids)
+
+    def test_an_api_error_does_not_make_links_red(self) -> None:
+        with patch(
+            'wiki_mos_audit.api.mediawiki_api_request',
+            return_value={'error': {'code': 'readonly', 'info': 'read-only'}},
+        ):
+            report = audit_mos('Subject', _categorized('[[Mercury]] is here.'), client=WikipediaApiClient())
+        assert 'red-links' not in _issue_ids(report)
+        assert 'red-links-check-unavailable' in _issue_ids(report)
+
+    @pytest.mark.parametrize(('check', 'unavailable'), [
+        ('red-links', 'red-links-check-unavailable'),
+        ('red-categories', 'red-categories-check-unavailable'),
+        ('disambiguation-links', 'disambiguation-links-check-unavailable'),
+        ('orphan-article', 'orphan-check-unavailable'),
+        ('potential-backlinks', 'backlinks-check-unavailable'),
+    ])
+    def test_a_disabled_check_does_not_report_a_failed_lookup(self, check: str, unavailable: str) -> None:
+        def failed_lookups(config: AuditConfig) -> set[str]:
+            with patch.object(WikipediaApiClient, '_request', side_effect=ConnectionResetError('reset')):
+                ids = _issue_ids(audit_mos(
+                    'Subject', _categorized('[[Mercury]] is here.'),
+                    client=WikipediaApiClient(), check_orphan=True, check_backlinks=True, config=config,
+                ))
+            return {i for i in ids if i.endswith('-check-unavailable')}
+
+        assert failed_lookups(AuditConfig(disabled_checks={check})) == failed_lookups(AuditConfig()) - {unavailable}
+        assert unavailable in failed_lookups(AuditConfig())

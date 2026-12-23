@@ -14,6 +14,8 @@ from wiki_mos_audit.audit import audit_mos, template_names_from_wikitext
 from wiki_mos_audit.cli import main
 from wiki_mos_audit.maintenance import apply_maintenance_tags, suggest_maintenance_tags
 
+pytestmark = pytest.mark.usefixtures('no_lookups')
+
 # ---------------------------------------------------------------------------
 # Fixture wikitext strings (supplement conftest.py fixtures)
 # ---------------------------------------------------------------------------

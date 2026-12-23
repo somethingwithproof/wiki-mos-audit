@@ -79,13 +79,18 @@ class WikipediaApiClient:
             raise ValueError('user_agent must not be empty')
 
     def _request(self, params: dict[str, str], post: bool = False) -> dict:
-        return mediawiki_api_request(
+        data = mediawiki_api_request(
             opener=self.opener,
             api_url=self.api_url,
             params=params,
             post=post,
             user_agent=self.user_agent,
         )
+        # MediaWiki reports most errors with status 200.
+        if 'error' in data:
+            error = data['error']
+            raise ValueError(f"Wikipedia API error: {error.get('info') or error.get('code')}")
+        return data
 
     def fetch_wikitext(self, title: str) -> str:
         data = self._request(

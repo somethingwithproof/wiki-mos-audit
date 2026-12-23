@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import http.client
 import json
 import os
 import sys
@@ -295,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             api_client = WikipediaApiClient(language=args.language)
             wikitext = api_client.fetch_wikitext(title=title)
-    except (ValueError, urllib.error.URLError, OSError, json.JSONDecodeError) as exc:
+    except (ValueError, urllib.error.URLError, OSError, http.client.HTTPException, json.JSONDecodeError) as exc:
         print(t('error.generic', error=exc), file=sys.stderr)
         return 1
 

@@ -14,6 +14,8 @@ import pytest
 from wiki_mos_audit.cli import format_text_report, main, parse_args, title_from_filename
 from wiki_mos_audit.models import AuditReport, Issue
 
+pytestmark = pytest.mark.usefixtures('no_lookups')
+
 # ---------------------------------------------------------------------------
 # parse_args
 # ---------------------------------------------------------------------------
