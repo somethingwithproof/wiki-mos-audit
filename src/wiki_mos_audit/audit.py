@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 
 from wiki_mos_audit.api import WikipediaApiClient
 from wiki_mos_audit.config import AuditConfig, severity_meets_minimum
@@ -252,6 +252,24 @@ def template_names_from_wikitext(wikitext: str, code: object | None = None) -> s
         normalize_template_name(match)
         for match in re.findall(r'\{\{\s*([^|}\n]+)', wikitext)
     }
+
+
+def _lookup[T](
+    issues: list[Issue], check: str, fetch: Callable[[list[str]], T], titles: list[str],
+) -> T | None:
+    """Ask Wikipedia about titles; a failed request is reported as an issue."""
+    try:
+        return fetch(titles)
+    except (OSError, TypeError, ValueError, KeyError) as exc:
+        issues.append(Issue(
+            check_id=f'{check}-check-unavailable',
+            severity='low',
+            section='global',
+            message=f'The {check} check could not complete due to API/network error.',
+            evidence=str(exc)[:120] or 'API request failed.',
+            suggestion='Retry later or rerun with stable API/network connectivity.',
+        ))
+        return None
 
 
 def audit_mos(
@@ -806,7 +824,7 @@ def audit_mos(
             print('check: red-links', file=sys.stderr)
         unique_targets = _extract_wikilink_targets(wikitext, code)
         if unique_targets:
-            existence = client.check_page_existence(unique_targets)
+            existence = _lookup(issues, 'red-links', client.check_page_existence, unique_targets) or {}
             red_links = [t for t in unique_targets if not existence.get(t, True)]
             if red_links:
                 issues.append(Issue(
@@ -824,7 +842,7 @@ def audit_mos(
         cat_names = _extract_category_names(wikitext, code)
         cat_titles = [f'Category:{name}' for name in cat_names]
         if cat_titles:
-            cat_existence = client.check_page_existence(cat_titles)
+            cat_existence = _lookup(issues, 'red-categories', client.check_page_existence, cat_titles) or {}
             red_cats = [t for t in cat_titles if not cat_existence.get(t, True)]
             if red_cats:
                 issues.append(Issue(
@@ -958,7 +976,7 @@ def audit_mos(
             print('check: disambiguation-links', file=sys.stderr)
         unique_dab_targets = _extract_wikilink_targets(wikitext, code)
         if unique_dab_targets:
-            disambig_hits = client.check_disambiguation(unique_dab_targets)
+            disambig_hits = _lookup(issues, 'disambiguation-links', client.check_disambiguation, unique_dab_targets)
             if disambig_hits:
                 issues.append(Issue(
                     check_id='disambiguation-links',

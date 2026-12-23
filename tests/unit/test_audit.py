@@ -2001,3 +2001,20 @@ class TestRegexFallbackPath:
         wikitext = _categorized("[[Mercury]] the planet.")
         report = audit_mos("Subject", wikitext, client=mock_client)
         assert "disambiguation-links" in _issue_ids(report)
+
+
+class TestFailedLookups:
+    def test_each_failed_lookup_is_reported_and_the_audit_finishes(self) -> None:
+        import urllib.error
+        from unittest.mock import MagicMock
+
+        client = MagicMock()
+        client.check_page_existence.side_effect = urllib.error.URLError('down')
+        client.check_disambiguation.side_effect = urllib.error.URLError('down')
+        ids = _issue_ids(audit_mos('Subject', _categorized('[[Mercury]] is here.'), client=client))
+        assert {
+            'red-links-check-unavailable',
+            'red-categories-check-unavailable',
+            'disambiguation-links-check-unavailable',
+        } <= set(ids)
+        assert not {'red-links', 'red-categories', 'disambiguation-links'} & set(ids)

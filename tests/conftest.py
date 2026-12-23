@@ -4,7 +4,22 @@
 """Shared pytest fixtures for wiki-mos-audit tests."""
 from __future__ import annotations
 
+from collections.abc import Iterator
+from unittest.mock import patch
+
 import pytest
+
+from wiki_mos_audit.api import WikipediaApiClient
+
+
+@pytest.fixture
+def no_lookups() -> Iterator[None]:
+    """Answer every page lookup without the network: all pages exist."""
+    with (
+        patch.object(WikipediaApiClient, 'check_page_existence', return_value={}),
+        patch.object(WikipediaApiClient, 'check_disambiguation', return_value=[]),
+    ):
+        yield
 
 MINIMAL_WIKITEXT = """\
 '''Test Article''' is a test article.
