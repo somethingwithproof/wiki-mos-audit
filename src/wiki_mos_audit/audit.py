@@ -260,6 +260,16 @@ def template_names_from_wikitext(wikitext: str, code: object | None = None) -> s
     }
 
 
+# Turning a check off also hides the report that it could not run.
+_UNAVAILABLE_BASE = {
+    'red-links-check-unavailable': 'red-links',
+    'red-categories-check-unavailable': 'red-categories',
+    'disambiguation-links-check-unavailable': 'disambiguation-links',
+    'orphan-check-unavailable': 'orphan-article',
+    'backlinks-check-unavailable': 'potential-backlinks',
+}
+
+
 def _lookup[T](
     issues: list[Issue], check: str, fetch: Callable[[list[str]], T], titles: list[str],
 ) -> T | None:
@@ -1162,6 +1172,7 @@ def audit_mos(
     issues = [
         i for i in issues
         if config.is_check_enabled(i.check_id)
+        and config.is_check_enabled(_UNAVAILABLE_BASE.get(i.check_id, i.check_id))
         and severity_meets_minimum(i.severity, config.min_severity)
     ]
 
