@@ -4,10 +4,13 @@
 """Unit tests for wiki_mos_audit.audit -- helpers and every audit_mos() check."""
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+import http.client
+import urllib.error
+from unittest.mock import MagicMock, patch
 
 import pytest
 
+from wiki_mos_audit.api import WikipediaApiClient
 from wiki_mos_audit.audit import (
     _extract_category_names,
     _extract_wikilink_targets,
@@ -2004,17 +2007,33 @@ class TestRegexFallbackPath:
 
 
 class TestFailedLookups:
-    def test_each_failed_lookup_is_reported_and_the_audit_finishes(self) -> None:
-        import urllib.error
-        from unittest.mock import MagicMock
-
-        client = MagicMock()
-        client.check_page_existence.side_effect = urllib.error.URLError('down')
-        client.check_disambiguation.side_effect = urllib.error.URLError('down')
-        ids = _issue_ids(audit_mos('Subject', _categorized('[[Mercury]] is here.'), client=client))
+    @pytest.mark.parametrize('failure', [
+        urllib.error.URLError('down'),
+        http.client.RemoteDisconnected('dropped'),
+        ConnectionResetError('reset'),
+        http.client.IncompleteRead(b'cut'),
+    ])
+    def test_each_failed_lookup_is_reported_and_the_audit_finishes(self, failure: Exception) -> None:
+        client = WikipediaApiClient()
+        with patch.object(WikipediaApiClient, '_request', side_effect=failure):
+            ids = _issue_ids(audit_mos(
+                'Subject', _categorized('[[Mercury]] is here.'),
+                client=client, check_orphan=True, check_backlinks=True,
+            ))
         assert {
             'red-links-check-unavailable',
             'red-categories-check-unavailable',
             'disambiguation-links-check-unavailable',
+            'orphan-check-unavailable',
+            'backlinks-check-unavailable',
         } <= set(ids)
         assert not {'red-links', 'red-categories', 'disambiguation-links'} & set(ids)
+
+    def test_an_api_error_does_not_make_links_red(self) -> None:
+        with patch(
+            'wiki_mos_audit.api.mediawiki_api_request',
+            return_value={'error': {'code': 'readonly', 'info': 'read-only'}},
+        ):
+            report = audit_mos('Subject', _categorized('[[Mercury]] is here.'), client=WikipediaApiClient())
+        assert 'red-links' not in _issue_ids(report)
+        assert 'red-links-check-unavailable' in _issue_ids(report)

@@ -4,6 +4,7 @@
 """Core MOS audit logic for wiki-mos-audit."""
 from __future__ import annotations
 
+import http.client
 import ipaddress
 import re
 import sys
@@ -35,6 +36,8 @@ try:
 except ImportError:  # pragma: no cover
     mwparserfromhell = None
 
+# OSError covers URLError, timeouts and dropped connections.
+_LOOKUP_ERRORS = (OSError, http.client.HTTPException, TypeError, ValueError, KeyError)
 _API_FAILED = 'API request failed.'
 _API_RETRY = 'Retry later or rerun with stable API/network connectivity.'
 
@@ -263,7 +266,7 @@ def _lookup[T](
     """Ask Wikipedia about titles; a failed request is reported as an issue."""
     try:
         return fetch(titles)
-    except (OSError, TypeError, ValueError, KeyError) as exc:
+    except _LOOKUP_ERRORS as exc:
         issues.append(Issue(
             check_id=f'{check}-check-unavailable',
             severity='low',
@@ -1116,7 +1119,7 @@ def audit_mos(
                     evidence='0 incoming mainspace wikilinks.',
                     suggestion='Add wikilinks from related articles or list pages.',
                 ))
-        except (TimeoutError, TypeError, ValueError, KeyError, urllib.error.HTTPError, urllib.error.URLError) as exc:
+        except _LOOKUP_ERRORS as exc:
             if verbose:
                 print(f'note: orphan check unavailable: {exc}', file=sys.stderr)
             issues.append(Issue(
@@ -1143,7 +1146,7 @@ def audit_mos(
                     evidence=', '.join(candidates[:10]),
                     suggestion='Add [[wikilinks]] from these articles to improve discoverability.',
                 ))
-        except (TimeoutError, TypeError, ValueError, KeyError, urllib.error.HTTPError, urllib.error.URLError) as exc:
+        except _LOOKUP_ERRORS as exc:
             if verbose:
                 print(f'note: backlinks check unavailable: {exc}', file=sys.stderr)
             issues.append(Issue(
