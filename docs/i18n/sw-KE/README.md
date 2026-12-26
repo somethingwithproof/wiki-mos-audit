@@ -76,7 +76,7 @@ Kila ukaguzi hutoa tatizo lenye kiwango cha ukali (low/medium/high) pamoja na pu
 pip install .
 ```
 
-mwparserfromhell ni kitegemezi kinachohitajika. Hutoa uchanganuzi wa wikitext unaotegemea AST kwa utambuzi sahihi wa violezo, vichwa vya habari, na viungo vya wiki. Iwapo haiwezi kukusanywa (hakuna kikusanyaji cha C kinachopatikana), zana hurudi kiotomatiki kwenye uchanganuzi unaotegemea regex.
+mwparserfromhell ni kitegemezi kinachohitajika. Hutoa uchanganuzi wa wikitext unaotegemea AST kwa utambuzi sahihi wa violezo, vichwa vya habari, na viungo vya wiki.
 
 Kwa uendelezaji:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Kagua kwa pamoja saraka ya faili za wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Ruka ukaguzi wa API (hali ya nje ya mtandao):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Ujanibishaji
 
-Usaidizi wa CLI, uchunguzi, na kiunzi cha ripoti ya maandishi/HTML unasaidia lugha 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) bila vitegemezi vya ziada. Utatuzi hukagua `--lang` (tofauti na `--language`, ambayo huchagua toleo la Wikipedia), kisha `LC_ALL`, `LC_MESSAGES`, na `LANG`, na kurudi kwenye `en`. Funguo za matokeo ya JSON na violezo vya wikitext hubaki bila kubadilika.
+Usaidizi wa CLI, uchunguzi, na kiunzi cha ripoti ya maandishi/HTML unasaidia lugha 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) bila vitegemezi vya ziada. Utatuzi hukagua `--lang` (tofauti na `--language`, ambayo huchagua toleo la Wikipedia), kisha `LC_ALL`, `LC_MESSAGES`, na `LANG`, na kurudi kwenye `en`. Funguo za matokeo ya JSON na violezo vya wikitext hubaki bila kubadilika.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

@@ -76,7 +76,7 @@
 pip install .
 ```
 
-کتابخانه mwparserfromhell یک وابستگی الزامی است. این کتابخانه تجزیه مبتنی بر AST ویکی‌متن را برای تشخیص دقیق الگوها، سرخط‌ها و ویکی‌لینک‌ها فراهم می‌کند. اگر امکان کامپایل آن وجود نداشته باشد (کامپایلر C در دسترس نباشد)، ابزار به‌طور خودکار به تجزیه مبتنی بر regex برمی‌گردد.
+کتابخانه mwparserfromhell یک وابستگی الزامی است. این کتابخانه تجزیه مبتنی بر AST ویکی‌متن را برای تشخیص دقیق الگوها، سرخط‌ها و ویکی‌لینک‌ها فراهم می‌کند.
 
 برای توسعه:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 ممیزی دسته‌ای یک پوشه از فایل‌های ویکی‌متن:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 رد کردن بررسی‌های API (حالت آفلاین):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### بومی‌سازی
 
-راهنمای خط فرمان، پیام‌های تشخیصی و پوسته گزارش‌های متنی/HTML از ۴۵ زبان و منطقه (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) بدون نیاز به وابستگی اضافه پشتیبانی می‌کنند. تشخیص زبان ابتدا `--lang` (متمایز از `--language` که نسخه زبانی Wikipedia را انتخاب می‌کند) و سپس `LC_ALL`، `LC_MESSAGES` و `LANG` را بررسی می‌کند و در نهایت به `en` بازمی‌گردد. کلیدهای خروجی JSON و الگوهای ویکی‌متن بدون تغییر باقی می‌مانند.
+راهنمای خط فرمان، پیام‌های تشخیصی و پوسته گزارش‌های متنی/HTML از ۴۸ زبان و منطقه (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) بدون نیاز به وابستگی اضافه پشتیبانی می‌کنند. تشخیص زبان ابتدا `--lang` (متمایز از `--language` که نسخه زبانی Wikipedia را انتخاب می‌کند) و سپس `LC_ALL`، `LC_MESSAGES` و `LANG` را بررسی می‌کند و در نهایت به `en` بازمی‌گردد. کلیدهای خروجی JSON و الگوهای ویکی‌متن بدون تغییر باقی می‌مانند.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

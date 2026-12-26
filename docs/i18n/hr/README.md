@@ -76,7 +76,7 @@ Svaka provjera daje nalaz s razinom ozbiljnosti (low/medium/high) i oduzimanjem 
 pip install .
 ```
 
-mwparserfromhell je obvezna ovisnost. Osigurava raščlambu wikiteksta temeljenu na AST-u radi točnog prepoznavanja predložaka, naslova i wikipoveznica. Ako se ne može prevesti (na računalu nema C prevoditelja), alat se automatski prebacuje na raščlambu pomoću regularnih izraza.
+mwparserfromhell je obvezna ovisnost. Osigurava raščlambu wikiteksta temeljenu na AST-u radi točnog prepoznavanja predložaka, naslova i wikipoveznica.
 
 Za razvoj:
 
@@ -107,7 +107,7 @@ wiki-mos-audit "Article" --wikitext-file article_corrected.txt
 Skupna provjera mape s datotekama wikiteksta:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Preskakanje API provjera (izvanmrežni način rada):

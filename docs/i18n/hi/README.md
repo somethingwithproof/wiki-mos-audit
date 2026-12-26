@@ -76,7 +76,7 @@ Wikipedia लेखों के लिए एक प्रथम-चरणी�
 pip install .
 ```
 
-mwparserfromhell एक आवश्यक निर्भरता है। यह सटीक टेम्पलेट, शीर्षक और विकिलिंक पहचान के लिए AST-आधारित विकिटेक्स्ट पार्सिंग प्रदान करता है। यदि इसे संकलित नहीं किया जा सकता (कोई C कंपाइलर उपलब्ध नहीं है), तो टूल स्वचालित रूप से regex-आधारित पार्सिंग पर वापस आ जाता है।
+mwparserfromhell एक आवश्यक निर्भरता है। यह सटीक टेम्पलेट, शीर्षक और विकिलिंक पहचान के लिए AST-आधारित विकिटेक्स्ट पार्सिंग प्रदान करता है।
 
 विकास के लिए:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 विकिटेक्स्ट फ़ाइलों की एक निर्देशिका का बैच ऑडिट करें:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API जांच छोड़ें (ऑफ़लाइन मोड):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### स्थानीयकरण
 
-CLI सहायता, डायग्नोस्टिक्स और पाठ/HTML रिपोर्ट क्रोम बिना किसी अतिरिक्त निर्भरता के 45 लोकेल (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) का समर्थन करते हैं। रिज़ॉल्यूशन `--lang` (`--language` से अलग, जो Wikipedia संस्करण का चयन करता है), फिर `LC_ALL`, `LC_MESSAGES`, और `LANG` की जांच करता है, और कुछ न मिलने पर `en` पर वापस आ जाता है। JSON आउटपुट कुंजियाँ और विकिटेक्स्ट टेम्पलेट अपरिवर्तित रहते हैं।
+CLI सहायता, डायग्नोस्टिक्स और पाठ/HTML रिपोर्ट क्रोम बिना किसी अतिरिक्त निर्भरता के 48 लोकेल (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) का समर्थन करते हैं। रिज़ॉल्यूशन `--lang` (`--language` से अलग, जो Wikipedia संस्करण का चयन करता है), फिर `LC_ALL`, `LC_MESSAGES`, और `LANG` की जांच करता है, और कुछ न मिलने पर `en` पर वापस आ जाता है। JSON आउटपुट कुंजियाँ और विकिटेक्स्ट टेम्पलेट अपरिवर्तित रहते हैं।
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

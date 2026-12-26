@@ -76,7 +76,7 @@ Ny fanamarinana tsirairay dia mamoaka olana misy ambaratongan'ny hamafiny (amban
 pip install .
 ```
 
-Fiankinan-doha takiana ny mwparserfromhell. Manome famakafakana wikitext mifototra amin'ny AST izy mba hahazoana fahitana marina ny lasitra, lohateny, ary rohy wiki. Raha tsy azo atao ny manambatra (compile) azy (tsy misy mpandika C), dia miverina mandeha ho azy amin'ny famakafakana mifototra amin'ny regex ny fitaovana.
+Fiankinan-doha takiana ny mwparserfromhell. Manome famakafakana wikitext mifototra amin'ny AST izy mba hahazoana fahitana marina ny lasitra, lohateny, ary rohy wiki.
 
 Ho an'ny fampandrosoana:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Hanamarina mitambatra laha-tahiry misy rakitra wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Handingana ny fanamarinana API (fomba tsy mampiasa aterineto):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Fiteny sy faritra
 
-Ny fanampiana CLI, ny fitiliana, ary ny rafitry ny tatitra lahatsoratra/HTML dia manohana fiteny sy faritra 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) tsy misy fiankinan-doha fanampiny. Ny famaritana ny fiteny dia manamarina ny `--lang` (samihafa amin'ny `--language`, izay misafidy ny fanontana Wikipedia), avy eo `LC_ALL`, `LC_MESSAGES`, ary `LANG`, ary miverina amin'ny `en`. Ny fanalahidy vokatra JSON sy ny lasitra wikitext dia tsy miova.
+Ny fanampiana CLI, ny fitiliana, ary ny rafitry ny tatitra lahatsoratra/HTML dia manohana fiteny sy faritra 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) tsy misy fiankinan-doha fanampiny. Ny famaritana ny fiteny dia manamarina ny `--lang` (samihafa amin'ny `--language`, izay misafidy ny fanontana Wikipedia), avy eo `LC_ALL`, `LC_MESSAGES`, ary `LANG`, ary miverina amin'ny `en`. Ny fanalahidy vokatra JSON sy ny lasitra wikitext dia tsy miova.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

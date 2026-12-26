@@ -76,7 +76,7 @@ Mỗi phép kiểm tra tạo ra một vấn đề kèm mức độ nghiêm trọ
 pip install .
 ```
 
-mwparserfromhell là một phụ thuộc bắt buộc. Nó cung cấp khả năng phân tích cú pháp wikitext dựa trên AST để phát hiện chính xác bản mẫu, tiêu đề và wikilink. Nếu không thể biên dịch được (không có sẵn trình biên dịch C), công cụ sẽ tự động chuyển sang phân tích cú pháp dựa trên regex.
+mwparserfromhell là một phụ thuộc bắt buộc. Nó cung cấp khả năng phân tích cú pháp wikitext dựa trên AST để phát hiện chính xác bản mẫu, tiêu đề và wikilink.
 
 Dành cho phát triển:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Kiểm tra hàng loạt một thư mục chứa các tệp wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Bỏ qua kiểm tra qua API (chế độ ngoại tuyến):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Bản địa hóa
 
-Trợ giúp CLI, các chẩn đoán và giao diện báo cáo dạng văn bản/HTML hỗ trợ 45 ngôn ngữ/vùng (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) mà không cần thêm phụ thuộc. Thứ tự phân giải kiểm tra `--lang` (khác với `--language`, cờ dùng để chọn phiên bản ngôn ngữ Wikipedia), sau đó đến `LC_ALL`, `LC_MESSAGES` và `LANG`, rồi dự phòng về `en`. Các khóa JSON đầu ra và các bản mẫu wikitext vẫn giữ nguyên.
+Trợ giúp CLI, các chẩn đoán và giao diện báo cáo dạng văn bản/HTML hỗ trợ 48 ngôn ngữ/vùng (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) mà không cần thêm phụ thuộc. Thứ tự phân giải kiểm tra `--lang` (khác với `--language`, cờ dùng để chọn phiên bản ngôn ngữ Wikipedia), sau đó đến `LC_ALL`, `LC_MESSAGES` và `LANG`, rồi dự phòng về `en`. Các khóa JSON đầu ra và các bản mẫu wikitext vẫn giữ nguyên.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

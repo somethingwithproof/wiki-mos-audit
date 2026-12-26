@@ -76,7 +76,7 @@
 pip install .
 ```
 
-mwparserfromhell 是必需依赖。它提供基于 AST 的 wikitext 解析，用于准确识别模板、标题和维基内链。如果因缺少 C 编译器而无法编译安装，工具会自动回退到基于正则表达式的解析方式。
+mwparserfromhell 是必需依赖。它提供基于 AST 的 wikitext 解析，用于准确识别模板、标题和维基内链。
 
 用于开发环境：
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 批量审查目录下的 wikitext 文件：
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 跳过 API 检查（离线模式）：
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### 本地化
 
-CLI 帮助、诊断信息和文本/HTML 报告界面框架支持 45 种语言区域（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`），无需额外依赖。语言区域解析依次检查 `--lang`（与用于选择 Wikipedia 语言版本的 `--language` 不同）、`LC_ALL`、`LC_MESSAGES` 和 `LANG`，最后回退到 `en`。JSON 输出键名和 wikitext 模板保持不变。
+CLI 帮助、诊断信息和文本/HTML 报告界面框架支持 48 种语言区域（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`、`bs`、`hr`、`sr`），无需额外依赖。语言区域解析依次检查 `--lang`（与用于选择 Wikipedia 语言版本的 `--language` 不同）、`LC_ALL`、`LC_MESSAGES` 和 `LANG`，最后回退到 `en`。JSON 输出键名和 wikitext 模板保持不变。
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

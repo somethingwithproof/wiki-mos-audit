@@ -76,7 +76,7 @@
 pip install .
 ```
 
-`mwparserfromhell` היא תלות נדרשת. היא מספקת ניתוח wikitext מבוסס AST לזיהוי מדויק של תבניות, כותרות וקישורי ויקי. אם לא ניתן להדר אותה (אין מהדר C זמין), הכלי חוזר אוטומטית לניתוח מבוסס ביטויים רגולריים (regex).
+`mwparserfromhell` היא תלות נדרשת. היא מספקת ניתוח wikitext מבוסס AST לזיהוי מדויק של תבניות, כותרות וקישורי ויקי.
 
 לפיתוח:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 ביקורת אצווה של תיקיית קובצי wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 דילוג על בדיקות API (מצב לא מקוון):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### לוקליזציה
 
-עזרת ה-CLI, כלי האבחון ומעטפת דוחות הטקסט וה-HTML תומכים ב-45 לוקאלים (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ללא תלויות נוספות. הזיהוי בודק את `--lang` (נפרד מ-`--language`, הבוחר את מהדורת Wikipedia), לאחר מכן `LC_ALL`, `LC_MESSAGES`, ו-`LANG`, וחוזר לברירת המחדל `en`. מפתחות פלט ה-JSON ותבניות ה-wikitext נותרים ללא שינוי.
+עזרת ה-CLI, כלי האבחון ומעטפת דוחות הטקסט וה-HTML תומכים ב-48 לוקאלים (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ללא תלויות נוספות. הזיהוי בודק את `--lang` (נפרד מ-`--language`, הבוחר את מהדורת Wikipedia), לאחר מכן `LC_ALL`, `LC_MESSAGES`, ו-`LANG`, וחוזר לברירת המחדל `en`. מפתחות פלט ה-JSON ותבניות ה-wikitext נותרים ללא שינוי.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

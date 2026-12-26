@@ -76,7 +76,7 @@
 pip install .
 ```
 
-تُعد حزمة mwparserfromhell اعتمادية مطلوبة؛ فهي توفّر تحليلاً نحوياً لنص الويكي قائماً على شجرة البنية المجردة (AST) لاكتشاف القوالب والعناوين ووصلات الويكي بدقة. وإذا تعذر تصريفها (لعدم توفر مترجم C)، تتحول الأداة تلقائياً إلى التحليل المعتمد على التعابير النمطية.
+تُعد حزمة mwparserfromhell اعتمادية مطلوبة؛ فهي توفّر تحليلاً نحوياً لنص الويكي قائماً على شجرة البنية المجردة (AST) لاكتشاف القوالب والعناوين ووصلات الويكي بدقة.
 
 للتطوير:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 تدقيق دفعي لمجلد يحتوي على ملفات نص ويكي:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 تخطي فحوصات واجهة برمجة التطبيقات (وضع عدم الاتصال):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### التوطين
 
-تدعم مساعدة سطر الأوامر والرسائل التشخيصية وإطار تقارير النص وHTML نحو 45 لغة محلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) دون أي اعتماديات إضافية. يتحقق تحديد اللغة المحلية من `--lang` (وهو يختلف عن `--language` الذي يحدد نسخة Wikipedia)، ثم `LC_ALL` و`LC_MESSAGES` و`LANG`، مع الرجوع إلى `en`. وتبقى مفاتيح مخرجات JSON وقوالب نص الويكي دون تغيير.
+تدعم مساعدة سطر الأوامر والرسائل التشخيصية وإطار تقارير النص وHTML نحو 48 لغة محلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) دون أي اعتماديات إضافية. يتحقق تحديد اللغة المحلية من `--lang` (وهو يختلف عن `--language` الذي يحدد نسخة Wikipedia)، ثم `LC_ALL` و`LC_MESSAGES` و`LANG`، مع الرجوع إلى `en`. وتبقى مفاتيح مخرجات JSON وقوالب نص الويكي دون تغيير.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

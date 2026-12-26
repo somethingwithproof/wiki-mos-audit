@@ -76,7 +76,7 @@ Her denetim, puan kesintisiyle birlikte önem derecesi atanmış (düşük/orta/
 pip install .
 ```
 
-mwparserfromhell zorunlu bir bağımlılıktır. Doğru şablon, başlık ve vikibağlantı algılaması için AST tabanlı wikitext ayrıştırması sağlar. Derlenemezse (C derleyicisi yoksa), araç otomatik olarak düzenli ifade (regex) tabanlı ayrıştırmaya geri döner.
+mwparserfromhell zorunlu bir bağımlılıktır. Doğru şablon, başlık ve vikibağlantı algılaması için AST tabanlı wikitext ayrıştırması sağlar.
 
 Geliştirme için:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Bir wikitext dosyaları dizinini toplu olarak denetleyin:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API denetimlerini atlayın (çevrimdışı kip):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Yerelleştirme
 
-CLI yardımı, tanılamalar ve metin/HTML rapor çerçevesi sıfır ek bağımlılıkla 45 yerel ayarı (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) destekler. Çözümleme önce `--lang` seçeneğini (Wikipedia sürümünü seçen `--language` seçeneğinden ayrıdır), ardından `LC_ALL`, `LC_MESSAGES` ve `LANG` değişkenlerini denetler; hiçbiri yoksa `en` değerine geri döner. JSON çıktı anahtarları ve wikitext şablonları değişmeden kalır.
+CLI yardımı, tanılamalar ve metin/HTML rapor çerçevesi sıfır ek bağımlılıkla 48 yerel ayarı (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) destekler. Çözümleme önce `--lang` seçeneğini (Wikipedia sürümünü seçen `--language` seçeneğinden ayrıdır), ardından `LC_ALL`, `LC_MESSAGES` ve `LANG` değişkenlerini denetler; hiçbiri yoksa `en` değerine geri döner. JSON çıktı anahtarları ve wikitext şablonları değişmeden kalır.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

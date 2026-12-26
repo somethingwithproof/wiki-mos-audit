@@ -76,7 +76,7 @@ Każde sprawdzenie generuje problem z oceną ważności (niska/średnia/wysoka) 
 pip install .
 ```
 
-mwparserfromhell jest wymaganą zależnością. Zapewnia parsowanie wikitekstu oparte na AST w celu dokładnego wykrywania szablonów, nagłówków i linków wiki. Jeśli nie można go skompilować (brak dostępnego kompilatora C), narzędzie automatycznie przełącza się na parsowanie oparte na wyrażeniach regularnych.
+mwparserfromhell jest wymaganą zależnością. Zapewnia parsowanie wikitekstu oparte na AST w celu dokładnego wykrywania szablonów, nagłówków i linków wiki.
 
 Do celów programistycznych:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Audyt wsadowy katalogu plików wikitekstu:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Pominięcie sprawdzeń API (tryb offline):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Lokalizacja
 
-Pomoc CLI, komunikaty diagnostyczne oraz interfejs raportów tekstowych i HTML obsługują 45 języków (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) bez dodatkowych zależności. Rozpoznawanie języka sprawdza `--lang` (odróżniane od `--language`, które wybiera edycję Wikipedia), następnie `LC_ALL`, `LC_MESSAGES` i `LANG`, z powrotem do `en`. Klucze wyjściowe JSON oraz szablony wikitekstu pozostają niezmienione.
+Pomoc CLI, komunikaty diagnostyczne oraz interfejs raportów tekstowych i HTML obsługują 48 języków (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) bez dodatkowych zależności. Rozpoznawanie języka sprawdza `--lang` (odróżniane od `--language`, które wybiera edycję Wikipedia), następnie `LC_ALL`, `LC_MESSAGES` i `LANG`, z powrotem do `en`. Klucze wyjściowe JSON oraz szablony wikitekstu pozostają niezmienione.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

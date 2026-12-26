@@ -76,7 +76,7 @@ Wikipedia 문서를 위한 1차 [편집 지침(Manual of Style)](https://en.wiki
 pip install .
 ```
 
-mwparserfromhell은 필수 종속성입니다. 정확한 틀, 제목 및 위키링크 감지를 위해 AST 기반 위키텍스트 파싱을 제공합니다. 컴파일할 수 없는 경우(사용 가능한 C 컴파일러가 없는 경우) 도구는 자동으로 정규표현식 기반 파싱으로 폴백합니다.
+mwparserfromhell은 필수 종속성입니다. 정확한 틀, 제목 및 위키링크 감지를 위해 AST 기반 위키텍스트 파싱을 제공합니다.
 
 개발용 설치:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 위키텍스트 파일 디렉터리 일괄 감사:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API 검사 건너뛰기(오프라인 모드):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### 지역화
 
-CLI 도움말, 진단 및 텍스트/HTML 보고서 크롬(chrome)은 추가 종속성 없이 45개 로캘(`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`)을 지원합니다. 로캘 확인은 `--lang`(Wikipedia 에디션을 선택하는 `--language`와 구분됨), `LC_ALL`, `LC_MESSAGES`, `LANG` 순서로 확인하며 기본값은 `en`입니다. JSON 출력 키와 위키텍스트 틀은 변경되지 않습니다.
+CLI 도움말, 진단 및 텍스트/HTML 보고서 크롬(chrome)은 추가 종속성 없이 48개 로캘(`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`)을 지원합니다. 로캘 확인은 `--lang`(Wikipedia 에디션을 선택하는 `--language`와 구분됨), `LC_ALL`, `LC_MESSAGES`, `LANG` 순서로 확인하며 기본값은 `en`입니다. JSON 출력 키와 위키텍스트 틀은 변경되지 않습니다.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

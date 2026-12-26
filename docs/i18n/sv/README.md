@@ -76,7 +76,7 @@ Varje kontroll genererar ett ärende med allvarlighetsgrad (låg/medel/hög) och
 pip install .
 ```
 
-mwparserfromhell är ett obligatoriskt beroende. Det tillhandahåller AST-baserad wikitext-parsning för exakt upptäckt av mallar, rubriker och wikilänkar. Om det inte kan kompileras (ingen C-kompilator tillgänglig) faller verktyget automatiskt tillbaka till regex-baserad parsning.
+mwparserfromhell är ett obligatoriskt beroende. Det tillhandahåller AST-baserad wikitext-parsning för exakt upptäckt av mallar, rubriker och wikilänkar.
 
 För utveckling:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Batchgranska en katalog med wikitext-filer:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Hoppa över API-kontroller (offlineläge):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Lokalisering
 
-CLI-hjälp, diagnostik samt text- och HTML-rapportens ramverk stöder 45 språkversioner (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) utan extra beroenden. Upplösningen kontrollerar `--lang` (skilt från `--language`, som väljer Wikipedia-upplaga), sedan `LC_ALL`, `LC_MESSAGES` och `LANG`, och faller tillbaka till `en`. JSON-utdatanycklar och wikitext-mallar förblir oförändrade.
+CLI-hjälp, diagnostik samt text- och HTML-rapportens ramverk stöder 48 språkversioner (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) utan extra beroenden. Upplösningen kontrollerar `--lang` (skilt från `--language`, som väljer Wikipedia-upplaga), sedan `LC_ALL`, `LC_MESSAGES` och `LANG`, och faller tillbaka till `en`. JSON-utdatanycklar och wikitext-mallar förblir oförändrade.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

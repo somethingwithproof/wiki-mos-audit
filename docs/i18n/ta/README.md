@@ -76,7 +76,7 @@ Wikipedia கட்டுரைகளுக்கான முதற்கட்
 pip install .
 ```
 
-mwparserfromhell என்பது ஒரு தேவையான சார்பு ஆகும். துல்லியமான வார்ப்புரு, தலைப்பு மற்றும் விக்கி இணைப்புக் கண்டறிதலுக்காக இது AST-அடிப்படையிலான wikitext பாகுபடுத்தலை வழங்குகிறது. அதைத் தொகுக்க முடியாவிட்டால் (C தொகுப்பி இல்லையெனில்), கருவி தானாகவே regex-அடிப்படையிலான பாகுபடுத்தலுக்கு மாறும்.
+mwparserfromhell என்பது ஒரு தேவையான சார்பு ஆகும். துல்லியமான வார்ப்புரு, தலைப்பு மற்றும் விக்கி இணைப்புக் கண்டறிதலுக்காக இது AST-அடிப்படையிலான wikitext பாகுபடுத்தலை வழங்குகிறது.
 
 வளர்ச்சிக்கு:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 wikitext கோப்புகளின் கோப்பகத்தைத் தொகுப்பாகத் தணிக்கை செய்ய:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API சோதனைகளைத் தவிர்க்க (ஆஃப்லைன் பயன்முறை):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### உள்ளூர்மயமாக்கல்
 
-CLI உதவி, நோயறிதல்கள் மற்றும் உரை/HTML அறிக்கை முகப்பு ஆகியவை எந்தக் கூடுதல் சார்புகளும் இல்லாமல் 45 மொழிகளை (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ஆதரிக்கின்றன. தீர்மானம் முதலில் `--lang` (Wikipedia பதிப்பைத் தேர்ந்தெடுக்கும் `--language` இலிருந்து வேறுபட்டது), பின்னர் `LC_ALL`, `LC_MESSAGES` மற்றும் `LANG` ஆகியவற்றைச் சரிபார்த்து, இறுதியில் `en` க்குத் திரும்புகிறது. JSON வெளியீட்டு விசைகளும் wikitext வார்ப்புருக்களும் மாறாமல் இருக்கும்.
+CLI உதவி, நோயறிதல்கள் மற்றும் உரை/HTML அறிக்கை முகப்பு ஆகியவை எந்தக் கூடுதல் சார்புகளும் இல்லாமல் 48 மொழிகளை (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ஆதரிக்கின்றன. தீர்மானம் முதலில் `--lang` (Wikipedia பதிப்பைத் தேர்ந்தெடுக்கும் `--language` இலிருந்து வேறுபட்டது), பின்னர் `LC_ALL`, `LC_MESSAGES` மற்றும் `LANG` ஆகியவற்றைச் சரிபார்த்து, இறுதியில் `en` க்குத் திரும்புகிறது. JSON வெளியீட்டு விசைகளும் wikitext வார்ப்புருக்களும் மாறாமல் இருக்கும்.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

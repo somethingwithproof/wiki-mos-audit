@@ -76,7 +76,7 @@
 pip install .
 ```
 
-mwparserfromhell 為必要相依套件，提供基於 AST 的 Wikitext 解析功能，以精確偵測模板、標題與維基連結。若無法編譯（例如缺少 C 編譯器），工具會自動退回使用正規表示式進行解析。
+mwparserfromhell 為必要相依套件，提供基於 AST 的 Wikitext 解析功能，以精確偵測模板、標題與維基連結。
 
 開發環境安裝：
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 批次稽核目錄中的 Wikitext 檔案：
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 略過 API 檢查（離線模式）：
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### 在地化
 
-CLI 說明、診斷資訊與純文字／HTML 報告介面支援 45 種語系（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`），無須額外相依套件。解析順序為檢查 `--lang`（不同於用於選擇 Wikipedia 語言版本的 `--language`），接著是 `LC_ALL`、`LC_MESSAGES` 與 `LANG`，最後備援至 `en`。JSON 輸出鍵值與 Wikitext 模板皆保持不變。
+CLI 說明、診斷資訊與純文字／HTML 報告介面支援 48 種語系（`en`、`de`、`es`、`fr`、`it`、`pt-BR`、`nl`、`ru`、`uk`、`ja`、`ko`、`zh-CN`、`zh-TW`、`ar`、`hi`、`pl`、`tr`、`sv`、`vi`、`id`、`af-ZA`、`am-ET`、`ar-EG`、`ar-MA`、`fr-MA`、`fr-SN`、`ha-NG`、`ig-NG`、`mg-MG`、`rw-RW`、`so-SO`、`sw-KE`、`xh-ZA`、`yo-NG`、`zu-ZA`、`bn`、`fa`、`he`、`mr`、`ta`、`te`、`th`、`ur`、`ms`、`fil`、`bs`、`hr`、`sr`），無須額外相依套件。解析順序為檢查 `--lang`（不同於用於選擇 Wikipedia 語言版本的 `--language`），接著是 `LC_ALL`、`LC_MESSAGES` 與 `LANG`，最後備援至 `en`。JSON 輸出鍵值與 Wikitext 模板皆保持不變。
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

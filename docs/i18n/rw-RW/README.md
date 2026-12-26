@@ -76,7 +76,7 @@ Buri gisuzuma gitanga ikibazo gifite urwego rw'ubukana (ruto/ruringaniye/rwo hej
 pip install .
 ```
 
-mwparserfromhell ni umushinga w'ingenzi usabwa. Itanga isesengura rya wikitext rishingiye kuri AST kugira ngo itahure neza templates, imitwe, na wikilinks. Niba idashoboye kubakwa (nta C compiler ihari), igikoresho gihita gisubira ku isesengura rishingiye kuri regex mu buryo bwikora.
+mwparserfromhell ni umushinga w'ingenzi usabwa. Itanga isesengura rya wikitext rishingiye kuri AST kugira ngo itahure neza templates, imitwe, na wikilinks.
 
 Mu iterambere:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Genzura icyarimwe ububiko burimo dosiye za wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Simbuka amasuzuma ya API (uburyo bwo gukora utari kuri interineti):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Gushyira mu ndimi
 
-Ubufasha ku murongo w'amabwiriza, ubutumwa bw'isuzuma, n'ibice bigize raporo ya text/HTML bishyigikira indimi 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) nta yindi mishinga y'inyongera ikenewe. Ihitamo ry'ururimi risuzuma `--lang` (itandukanye na `--language`, ihitamo ururimi rw'ububiko bwa Wikipedia), hagakurikiraho `LC_ALL`, `LC_MESSAGES`, na `LANG`, hanyuma rigasubira kuri `en`. Imfunguzo z'ibisubizo bya JSON na templates za wikitext biguma uko biri.
+Ubufasha ku murongo w'amabwiriza, ubutumwa bw'isuzuma, n'ibice bigize raporo ya text/HTML bishyigikira indimi 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) nta yindi mishinga y'inyongera ikenewe. Ihitamo ry'ururimi risuzuma `--lang` (itandukanye na `--language`, ihitamo ururimi rw'ububiko bwa Wikipedia), hagakurikiraho `LC_ALL`, `LC_MESSAGES`, na `LANG`, hanyuma rigasubira kuri `en`. Imfunguzo z'ibisubizo bya JSON na templates za wikitext biguma uko biri.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

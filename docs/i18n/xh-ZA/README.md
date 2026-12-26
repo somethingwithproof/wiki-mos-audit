@@ -76,7 +76,7 @@ Itshekhi nganye ivelisa ingxaki enenqanaba lobuzaza (eliphantsi/eliphakathi/elip
 pip install .
 ```
 
-I-mwparserfromhell yipakethi efunekayo. Ibonelela ngohlalutyo lwe-wikitext olusekelwe kwi-AST ukuze kubhaqwe ngokuchanekileyo iithempleyithi, izihloko, kunye namakhonkco e-wiki. Ukuba ayinakuhlanganiswa (akukho C compiler ekhoyo), isixhobo sibuyela ngokuzenzekelayo kuhlalutyo olusekelwe kwi-regex.
+I-mwparserfromhell yipakethi efunekayo. Ibonelela ngohlalutyo lwe-wikitext olusekelwe kwi-AST ukuze kubhaqwe ngokuchanekileyo iithempleyithi, izihloko, kunye namakhonkco e-wiki.
 
 Ukwenzela uphuhliso:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Phicotha ngobuninzi uvimba weefayile ze-wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Tsiba iitshekhi ze-API (imowudi yokungabikho kwi-intanethi):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Uguqulelo lweelwimi
 
-Uncedo lwe-CLI, ukuxilongwa, kunye nolwakhiwo lwengxelo yombhalo/HTML zixhasa iilwimi ezingama-45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ngaphandle kwemfuneko yokongeza ezinye iipakethi. Ukukhethwa kolwimi kuhlola `--lang` (eyahlukileyo kwi-`--language`, ekhetha uhlelo lwe-Wikipedia), kulandele `LC_ALL`, `LC_MESSAGES`, kunye ne-`LANG`, kubuyele kwi-`en`. Izitshixo zeziphumo ze-JSON kunye neethempleyithi ze-wikitext azitshintshi.
+Uncedo lwe-CLI, ukuxilongwa, kunye nolwakhiwo lwengxelo yombhalo/HTML zixhasa iilwimi ezingama-48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ngaphandle kwemfuneko yokongeza ezinye iipakethi. Ukukhethwa kolwimi kuhlola `--lang` (eyahlukileyo kwi-`--language`, ekhetha uhlelo lwe-Wikipedia), kulandele `LC_ALL`, `LC_MESSAGES`, kunye ne-`LANG`, kubuyele kwi-`en`. Izitshixo zeziphumo ze-JSON kunye neethempleyithi ze-wikitext azitshintshi.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

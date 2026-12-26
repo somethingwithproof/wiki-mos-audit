@@ -76,7 +76,7 @@ Elke kontrole lewer 'n erns-gegradeerde probleem (laag/medium/hoog) met 'n telli
 pip install .
 ```
 
-mwparserfromhell is 'n vereiste afhanklikheid. Dit verskaf AST-gebaseerde wikiteks-ontleding vir akkurate sjabloon-, opskrif- en wikiskakelopsporing. As dit nie gekompileer kan word nie (geen C-kompileerder beskikbaar nie), val die nutsmiddel outomaties terug na regex-gebaseerde ontleding.
+mwparserfromhell is 'n vereiste afhanklikheid. Dit verskaf AST-gebaseerde wikiteks-ontleding vir akkurate sjabloon-, opskrif- en wikiskakelopsporing.
 
 Vir ontwikkeling:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Bondelouditeer 'n gids met wikitekslêers:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Slaan API-kontroles oor (vanlynmodus):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Lokalisering
 
-CLI-hulp, diagnostiek en teks-/HTML-verslagraamwerk ondersteun 45 lokale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) sonder ekstra afhanklikhede. Oplossing kontroleer `--lang` (onderskei van `--language`, wat die Wikipedia-uitgawe kies), dan `LC_ALL`, `LC_MESSAGES`, en `LANG`, en val terug na `en`. JSON-afvoersleutels en wikitekssjablone bly onveranderd.
+CLI-hulp, diagnostiek en teks-/HTML-verslagraamwerk ondersteun 48 lokale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) sonder ekstra afhanklikhede. Oplossing kontroleer `--lang` (onderskei van `--language`, wat die Wikipedia-uitgawe kies), dan `LC_ALL`, `LC_MESSAGES`, en `LANG`, en val terug na `en`. JSON-afvoersleutels en wikitekssjablone bly onveranderd.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

@@ -76,7 +76,7 @@ Each check produces a severity-rated issue (low/medium/high) with a score deduct
 pip install .
 ```
 
-mwparserfromhell is a required dependency. It provides AST-based wikitext parsing for accurate template, heading, and wikilink detection. If it cannot be compiled (no C compiler available), the tool falls back to regex-based parsing automatically.
+mwparserfromhell is a required dependency. It provides AST-based wikitext parsing for accurate template, heading, and wikilink detection.
 
 For development:
 
@@ -107,7 +107,7 @@ wiki-mos-audit "Article" --wikitext-file article_corrected.txt
 Batch audit a directory of wikitext files:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Skip API checks (offline mode):

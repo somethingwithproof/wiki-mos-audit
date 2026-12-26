@@ -76,7 +76,7 @@ Setiap semakan menghasilkan isu bertaraf keterukan (rendah/sederhana/tinggi) den
 pip install .
 ```
 
-mwparserfromhell ialah kebergantungan yang diperlukan. Ia menyediakan penghuraian teks wiki berasaskan AST untuk pengesanan templat, tajuk, dan pautan wiki yang tepat. Jika ia tidak dapat dikompilasi (tiada pengkompil C tersedia), alat ini akan berbalik kepada penghuraian berasaskan regex secara automatik.
+mwparserfromhell ialah kebergantungan yang diperlukan. Ia menyediakan penghuraian teks wiki berasaskan AST untuk pengesanan templat, tajuk, dan pautan wiki yang tepat.
 
 Untuk pembangunan:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Audit kelompok direktori fail teks wiki:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Langkau semakan API (mod luar talian):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Penyetempatan
 
-Bantuan CLI, diagnostik, dan bingkai laporan teks/HTML menyokong 45 lokal (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) tanpa kebergantungan tambahan. Penyelesaian menyemak `--lang` (berbeza daripada `--language`, yang memilih edisi Wikipedia), kemudian `LC_ALL`, `LC_MESSAGES`, dan `LANG`, berbalik kepada `en`. Kunci output JSON dan templat teks wiki kekal tidak berubah.
+Bantuan CLI, diagnostik, dan bingkai laporan teks/HTML menyokong 48 lokal (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) tanpa kebergantungan tambahan. Penyelesaian menyemak `--lang` (berbeza daripada `--language`, yang memilih edisi Wikipedia), kemudian `LC_ALL`, `LC_MESSAGES`, dan `LANG`, berbalik kepada `en`. Kunci output JSON dan templat teks wiki kekal tidak berubah.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

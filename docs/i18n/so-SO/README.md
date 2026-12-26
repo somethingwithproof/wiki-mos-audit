@@ -76,7 +76,7 @@ Hubin kasta waxay soo saartaa arrin leh heerka darnaanta (hoose/dhexdhexaad/sare
 pip install .
 ```
 
-mwparserfromhell waa ku-tiirsanaan loo baahan yahay. Waxay bixisaa kala-qaadista wikitext ee ku salaysan AST si si sax ah loogu ogaado template-yada, cinwaannada, iyo wikilinks-ka. Haddii aan la isku dubbaridi karin (haddii aan la helin C compiler), qalabku wuxuu si toos ah ugu noqdaa kala-qaadista ku salaysan regex.
+mwparserfromhell waa ku-tiirsanaan loo baahan yahay. Waxay bixisaa kala-qaadista wikitext ee ku salaysan AST si si sax ah loogu ogaado template-yada, cinwaannada, iyo wikilinks-ka.
 
 Horumarinta:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Hantidhawr wadareed ku samee galka ay ku jiraan faylal wikitext ah:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Ka bood hubinnada API (habka khadka ka baxsan):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Luqadeynta
 
-Caawimaadda CLI, baaritaannada, iyo qaabka warbixinta qoraalka/HTML waxay taageeraan 45 luqadood (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) iyadoon loo baahnayn ku-tiirsanaan dheeraad ah. Xallintu waxay hubisaa `--lang` (oo ka duwan `--language`, taas oo doorata daabacaadda Wikipedia), ka dib `LC_ALL`, `LC_MESSAGES`, iyo `LANG`, iyadoo ku noqonaysa `en`. Furayaasha wax-soo-saarka JSON iyo template-yada wikitext lama beddelo.
+Caawimaadda CLI, baaritaannada, iyo qaabka warbixinta qoraalka/HTML waxay taageeraan 48 luqadood (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) iyadoon loo baahnayn ku-tiirsanaan dheeraad ah. Xallintu waxay hubisaa `--lang` (oo ka duwan `--language`, taas oo doorata daabacaadda Wikipedia), ka dib `LC_ALL`, `LC_MESSAGES`, iyo `LANG`, iyadoo ku noqonaysa `en`. Furayaasha wax-soo-saarka JSON iyo template-yada wikitext lama beddelo.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt
