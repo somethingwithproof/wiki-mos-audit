@@ -76,7 +76,7 @@ Nnyocha ọ bụla na-emepụta nsogbu nwere ọkwa ịdị njọ (dị ala/etit
 pip install .
 ```
 
-mwparserfromhell bụ ihe ndabere achọrọ. Ọ na-enye nnyocha wikitext dabere na AST maka nchọpụta ziri ezi nke ndebiri, isiokwu, na njikọ wiki. Ọ bụrụ na enweghị ike ịchịkọta ya (enweghị C compiler dị), ngwaọrụ ahụ na-alaghachi na nnyocha dabere na regex na-akpaghị aka.
+mwparserfromhell bụ ihe ndabere achọrọ. Ọ na-enye nnyocha wikitext dabere na AST maka nchọpụta ziri ezi nke ndebiri, isiokwu, na njikọ wiki.
 
 Maka mmepe:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Nyochaa ndekọ faịlụ nke faịlụ wikitext ọtụtụ n'otu oge:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Wụfee nnyocha API (ọnọdụ na-enweghị ịntanetị):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Nhazi asụsụ mpaghara
 
-Enyemaka CLI, ozi nnyocha, na nhazi mkpesa ederede/HTML na-akwado asụsụ mpaghara 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) na-enweghị ihe ndabere ọzọ ọ bụla. Mkpebi asụsụ na-enyocha `--lang` (dị iche na `--language`, nke na-ahọrọ mbipụta Wikipedia), wee `LC_ALL`, `LC_MESSAGES`, na `LANG`, wee laghachi na `en`. Igodo nsonaazụ JSON na ndebiri wikitext anaghị agbanwe.
+Enyemaka CLI, ozi nnyocha, na nhazi mkpesa ederede/HTML na-akwado asụsụ mpaghara 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) na-enweghị ihe ndabere ọzọ ọ bụla. Mkpebi asụsụ na-enyocha `--lang` (dị iche na `--language`, nke na-ahọrọ mbipụta Wikipedia), wee `LC_ALL`, `LC_MESSAGES`, na `LANG`, wee laghachi na `en`. Igodo nsonaazụ JSON na ndebiri wikitext anaghị agbanwe.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

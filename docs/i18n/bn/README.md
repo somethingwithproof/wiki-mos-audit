@@ -76,7 +76,7 @@ Wikipedia নিবন্ধের জন্য একটি প্রাথম�
 pip install .
 ```
 
-mwparserfromhell একটি প্রয়োজনীয় ডিপেন্ডেন্সি। এটি নির্ভুল টেমপ্লেট, শিরোনাম এবং উইকিলিংক শনাক্তকরণের জন্য AST-ভিত্তিক উইকিটেক্সট পার্সিং সরবরাহ করে। যদি এটি কম্পাইল করা না যায় (কোনো C কম্পাইলার উপলব্ধ না থাকলে), টুলটি স্বয়ংক্রিয়ভাবে regex-ভিত্তিক পার্সিংয়ে ফিরে যায়।
+mwparserfromhell একটি প্রয়োজনীয় ডিপেন্ডেন্সি। এটি নির্ভুল টেমপ্লেট, শিরোনাম এবং উইকিলিংক শনাক্তকরণের জন্য AST-ভিত্তিক উইকিটেক্সট পার্সিং সরবরাহ করে।
 
 উন্নয়নের জন্য:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 উইকিটেক্সট ফাইলের একটি ডিরেক্টরি ব্যাচ নিরীক্ষা করুন:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API পরীক্ষাগুলো এড়িয়ে যান (অফলাইন মোড):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### লোকালাইজেশন
 
-CLI সাহায্য, ডায়াগনস্টিকস এবং টেক্সট/HTML রিপোর্ট ক্রোম কোনো অতিরিক্ত ডিপেন্ডেন্সি ছাড়াই ৪৫টি লোকেল (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) সমর্থন করে। লোকেল নির্ধারণে প্রথমে `--lang` (`--language` থেকে আলাদা, যা Wikipedia সংস্করণ নির্বাচন করে), তারপর `LC_ALL`, `LC_MESSAGES` এবং `LANG` পরীক্ষা করা হয়, এবং না পাওয়া গেলে `en`-এ ফিরে যায়। JSON আউটপুট কী এবং উইকিটেক্সট টেমপ্লেট অপরিবর্তিত থাকে।
+CLI সাহায্য, ডায়াগনস্টিকস এবং টেক্সট/HTML রিপোর্ট ক্রোম কোনো অতিরিক্ত ডিপেন্ডেন্সি ছাড়াই ৪৮টি লোকেল (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) সমর্থন করে। লোকেল নির্ধারণে প্রথমে `--lang` (`--language` থেকে আলাদা, যা Wikipedia সংস্করণ নির্বাচন করে), তারপর `LC_ALL`, `LC_MESSAGES` এবং `LANG` পরীক্ষা করা হয়, এবং না পাওয়া গেলে `en`-এ ফিরে যায়। JSON আউটপুট কী এবং উইকিটেক্সট টেমপ্লেট অপরিবর্তিত থাকে।
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

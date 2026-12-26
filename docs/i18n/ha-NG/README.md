@@ -76,7 +76,7 @@ Kowane bincike yana fitar da matsala tare da matakin tsanani (ƙasa/tsaka-tsaki/
 pip install .
 ```
 
-mwparserfromhell abin dogaro ne da ake buƙata. Yana samar da nazarin wikitext bisa tsarin AST don gano samfura, kanun labarai, da wikilinks daidai. Idan ba za a iya haɗa shi ba (babu mai fassara C), kayan aikin yana komawa zuwa nazarin da ya dogara da regex ta atomatik.
+mwparserfromhell abin dogaro ne da ake buƙata. Yana samar da nazarin wikitext bisa tsarin AST don gano samfura, kanun labarai, da wikilinks daidai.
 
 Don haɓakawa:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Bincika babban fayil na fayilolin wikitext gaba ɗaya:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Tsallake binciken API (yanayin rashin intanet):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Daidaita harshe
 
-Taimakon CLI, binciken matsaloli, da tsarin rahoton rubutu/HTML suna goyan bayan harsuna 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ba tare da ƙarin wani abin dogaro ba. Zaɓin harshe yana duba `--lang` (daban da `--language`, wanda ke zaɓar bugun Wikipedia), sannan `LC_ALL`, `LC_MESSAGES`, da `LANG`, yana komawa zuwa `en` a ƙarshe. Maɓallan fitar da JSON da samfuran wikitext ba su canzawa.
+Taimakon CLI, binciken matsaloli, da tsarin rahoton rubutu/HTML suna goyan bayan harsuna 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ba tare da ƙarin wani abin dogaro ba. Zaɓin harshe yana duba `--lang` (daban da `--language`, wanda ke zaɓar bugun Wikipedia), sannan `LC_ALL`, `LC_MESSAGES`, da `LANG`, yana komawa zuwa `en` a ƙarshe. Maɓallan fitar da JSON da samfuran wikitext ba su canzawa.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

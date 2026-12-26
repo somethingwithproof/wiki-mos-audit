@@ -76,7 +76,7 @@
 pip install .
 ```
 
-مكتبة mwparserfromhell اعتمادية ضرورية. كتوفر تحليل wikitext مبني على AST باش تلقط القوالب، العناوين، وروابط الويكي بدقة. إلا ما قدراتش تتكومبيلا (ما كاينش مترجم C متوفر)، الأداة كترجع أوتوماتيكيا للتحليل المبني على regex.
+مكتبة mwparserfromhell اعتمادية ضرورية. كتوفر تحليل wikitext مبني على AST باش تلقط القوالب، العناوين، وروابط الويكي بدقة.
 
 للتطوير:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 دقق دفعة وحدة مجلد فيه ملفات wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 نقز فحوصات الـ API (وضع أوفلاين):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### التوطين واللغات
 
-مساعدة سطر الأوامر، التشخيصات، وواجهة تقارير النص وHTML كيدعمو 45 لغة محلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) بلا حتى شي اعتماديات زائدة. اختيار اللغة كيقلب فـ `--lang` (مختلف على `--language`، اللي كيختار نسخة Wikipedia)، من بعد فـ `LC_ALL`، و`LC_MESSAGES`، و`LANG`، وكيرجع لـ `en` إلا ما لقاش. مفاتيح مخرجات JSON وقوالب wikitext كيبقاو بلا تغيير.
+مساعدة سطر الأوامر، التشخيصات، وواجهة تقارير النص وHTML كيدعمو 48 لغة محلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) بلا حتى شي اعتماديات زائدة. اختيار اللغة كيقلب فـ `--lang` (مختلف على `--language`، اللي كيختار نسخة Wikipedia)، من بعد فـ `LC_ALL`، و`LC_MESSAGES`، و`LANG`، وكيرجع لـ `en` إلا ما لقاش. مفاتيح مخرجات JSON وقوالب wikitext كيبقاو بلا تغيير.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

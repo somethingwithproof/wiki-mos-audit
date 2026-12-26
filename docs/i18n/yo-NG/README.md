@@ -76,7 +76,7 @@ Lẹ́yìn ìgbà kẹta tàbí kẹrin tí mo fi ọwọ́ ṣàyẹ̀wò àw�
 pip install .
 ```
 
-mwparserfromhell jẹ́ ìgbẹ́kẹ̀lé tí a nílò. Ó ń pèsè ìtúpalẹ̀ wikitext tó dá lórí AST fún ìwárí àwòkọ́ṣe, àkọlé, àti wikilink tó péye. Tí a kò bá lè kọ ọ́ (kò sí olùkójọpọ̀ C tó wà), irinṣẹ́ náà yóò padà sí ìtúpalẹ̀ tó dá lórí regex fúnra rẹ̀.
+mwparserfromhell jẹ́ ìgbẹ́kẹ̀lé tí a nílò. Ó ń pèsè ìtúpalẹ̀ wikitext tó dá lórí AST fún ìwárí àwòkọ́ṣe, àkọlé, àti wikilink tó péye.
 
 Fún ìdàgbàsókè:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Ṣàyẹ̀wò ìdìpọ̀ àpótí fáìlì ti àwọn fáìlì wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Fò àwọn àyẹ̀wò API (ipò láìsí íńtánẹ́ẹ̀tì):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Ìsọdèdè
 
-Ìrànlọ́wọ́ ìlà-àṣẹ, àwọn ìwádìí, àti ìṣètò ojú ìròyìn ọ̀rọ̀/HTML ṣe àtìlẹ́yìn fún èdè agbègbè 45 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) láìsí àfikún ìgbẹ́kẹ̀lé kankan. Ìyànjú ń ṣàyẹ̀wò `--lang` (tó yàtọ̀ sí `--language`, èyí tó ń yan ẹ̀dà Wikipedia), lẹ́yìn náà `LC_ALL`, `LC_MESSAGES`, àti `LANG`, ó sì ń padà sí `en`. Àwọn kọ́kọ́rọ́ àbájáde JSON àti àwọn àwòkọ́ṣe wikitext kò ní yípadà.
+Ìrànlọ́wọ́ ìlà-àṣẹ, àwọn ìwádìí, àti ìṣètò ojú ìròyìn ọ̀rọ̀/HTML ṣe àtìlẹ́yìn fún èdè agbègbè 48 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) láìsí àfikún ìgbẹ́kẹ̀lé kankan. Ìyànjú ń ṣàyẹ̀wò `--lang` (tó yàtọ̀ sí `--language`, èyí tó ń yan ẹ̀dà Wikipedia), lẹ́yìn náà `LC_ALL`, `LC_MESSAGES`, àti `LANG`, ó sì ń padà sí `en`. Àwọn kọ́kọ́rọ́ àbájáde JSON àti àwọn àwòkọ́ṣe wikitext kò ní yípadà.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

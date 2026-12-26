@@ -76,7 +76,7 @@ Svaka provjera generiše nalaz s ocjenom ozbiljnosti (low/medium/high) i odbitko
 pip install .
 ```
 
-mwparserfromhell je obavezna zavisnost. Omogućava parsiranje vikiteksta zasnovano na AST-u radi tačnog prepoznavanja šablona, naslova i vikilinkova. Ako se ne može kompajlirati (nema dostupnog C kompajlera), alat se automatski prebacuje na parsiranje zasnovano na regularnim izrazima.
+mwparserfromhell je obavezna zavisnost. Omogućava parsiranje vikiteksta zasnovano na AST-u radi tačnog prepoznavanja šablona, naslova i vikilinkova.
 
 Za razvoj:
 
@@ -107,7 +107,7 @@ wiki-mos-audit "Article" --wikitext-file article_corrected.txt
 Paketna analiza direktorija s datotekama vikiteksta:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Preskoči API provjere (vanmrežni način rada):

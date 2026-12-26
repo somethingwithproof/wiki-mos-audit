@@ -76,7 +76,7 @@ Elke controle levert een bevinding op met een ernstniveau (low/medium/high) en e
 pip install .
 ```
 
-mwparserfromhell is een vereiste afhankelijkheid. Het biedt op een AST gebaseerde wikitext-parsing voor nauwkeurige detectie van sjablonen, koppen en wikilinks. Als het niet kan worden gecompileerd (geen C-compiler beschikbaar), valt de tool automatisch terug op parsing met reguliere expressies.
+mwparserfromhell is een vereiste afhankelijkheid. Het biedt op een AST gebaseerde wikitext-parsing voor nauwkeurige detectie van sjablonen, koppen en wikilinks.
 
 Voor ontwikkeling:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Voer een batch-audit uit op een map met wikitext-bestanden:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Sla API-controles over (offline modus):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Lokalisatie
 
-CLI-help, diagnostiek en de opmaak van tekst- en HTML-rapporten ondersteunen 45 locales (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) zonder extra afhankelijkheden. De bepaling controleert `--lang` (onderscheiden van `--language`, waarmee de Wikipedia-editie wordt gekozen), daarna `LC_ALL`, `LC_MESSAGES` en `LANG`, met `en` als terugvaloptie. JSON-uitvoersleutels en wikitext-sjablonen blijven ongewijzigd.
+CLI-help, diagnostiek en de opmaak van tekst- en HTML-rapporten ondersteunen 48 locales (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) zonder extra afhankelijkheden. De bepaling controleert `--lang` (onderscheiden van `--language`, waarmee de Wikipedia-editie wordt gekozen), daarna `LC_ALL`, `LC_MESSAGES` en `LANG`, met `en` als terugvaloptie. JSON-uitvoersleutels en wikitext-sjablonen blijven ongewijzigd.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

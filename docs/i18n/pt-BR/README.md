@@ -76,7 +76,7 @@ Cada verificação gera um problema classificado por severidade (low/medium/high
 pip install .
 ```
 
-mwparserfromhell é uma dependência obrigatória. Ele fornece parsing de wikitext baseado em AST para detecção precisa de predefinições, cabeçalhos e wikilinks. Se não puder ser compilado (sem compilador C disponível), a ferramenta recorre automaticamente ao parsing baseado em regex.
+mwparserfromhell é uma dependência obrigatória. Ele fornece parsing de wikitext baseado em AST para detecção precisa de predefinições, cabeçalhos e wikilinks.
 
 Para desenvolvimento:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Auditar em lote um diretório de arquivos wikitext:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Pular verificações de API (modo offline):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Localização
 
-A ajuda da CLI, os diagnósticos e os elementos de interface dos relatórios em texto/HTML oferecem suporte a 45 idiomas (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) sem dependências extras. A resolução verifica `--lang` (diferente de `--language`, que seleciona a edição da Wikipedia), depois `LC_ALL`, `LC_MESSAGES` e `LANG`, recorrendo a `en` como padrão. As chaves de saída JSON e as predefinições de wikitext permanecem inalteradas.
+A ajuda da CLI, os diagnósticos e os elementos de interface dos relatórios em texto/HTML oferecem suporte a 48 idiomas (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) sem dependências extras. A resolução verifica `--lang` (diferente de `--language`, que seleciona a edição da Wikipedia), depois `LC_ALL`, `LC_MESSAGES` e `LANG`, recorrendo a `en` como padrão. As chaves de saída JSON e as predefinições de wikitext permanecem inalteradas.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt
