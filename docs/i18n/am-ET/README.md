@@ -76,7 +76,7 @@ Wikipediaን አርማለሁ። ያለማቋረጥ ባይሆንም፣ አንድ 
 pip install .
 ```
 
-mwparserfromhell አስፈላጊ ጥገኝነት ነው። ትክክለኛ የአብነት፣ የአርዕስት እና የዊኪ አገናኝ ፍለጋን ለማከናወን በAST ላይ የተመሠረተ የwikitext ትንተና ያቀርባል። መጠናቀር ካልቻለ (የC አቀናባሪ ከሌለ) መሣሪያው በራስ ሰር ወደ regex-ተኮር ትንተና ይመለሳል።
+mwparserfromhell አስፈላጊ ጥገኝነት ነው። ትክክለኛ የአብነት፣ የአርዕስት እና የዊኪ አገናኝ ፍለጋን ለማከናወን በAST ላይ የተመሠረተ የwikitext ትንተና ያቀርባል።
 
 ለልማት:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 የwikitext ፋይሎች ማውጫን በቡድን ኦዲት ያድርጉ:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 የAPI ፍተሻዎችን ይዝለሉ (ከመስመር ውጭ ሁነታ):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### የቋንቋ አካባቢያዊነት
 
-የCLI እገዛ፣ ምርመራዎች እና የጽሑፍ/HTML ሪፖርት ገጽታዎች ምንም ተጨማሪ ጥገኝነቶች ሳይኖራቸው 45 ቋንቋዎችን (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ይደግፋሉ። የቋንቋ አመራረጥ መጀመሪያ `--lang`ን (የWikipedia እትምን ከሚመርጠው `--language` የተለየ)፣ ከዚያ `LC_ALL`፣ `LC_MESSAGES` እና `LANG`ን ይፈትሻል፣ ወደ `en` በመመለስ። የJSON ውጤት ቁልፎች እና የwikitext አብነቶች ሳይለወጡ ይቆያሉ።
+የCLI እገዛ፣ ምርመራዎች እና የጽሑፍ/HTML ሪፖርት ገጽታዎች ምንም ተጨማሪ ጥገኝነቶች ሳይኖራቸው 48 ቋንቋዎችን (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ይደግፋሉ። የቋንቋ አመራረጥ መጀመሪያ `--lang`ን (የWikipedia እትምን ከሚመርጠው `--language` የተለየ)፣ ከዚያ `LC_ALL`፣ `LC_MESSAGES` እና `LANG`ን ይፈትሻል፣ ወደ `en` በመመለስ። የJSON ውጤት ቁልፎች እና የwikitext አብነቶች ሳይለወጡ ይቆያሉ።
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

@@ -76,7 +76,7 @@ Wikipedia వ్యాసాల కోసం మొదటి-దశ [Manual of S
 pip install .
 ```
 
-mwparserfromhell ఒక తప్పనిసరి డిపెండెన్సీ. ఖచ్చితమైన టెంప్లేట్, శీర్షిక మరియు వికీలింక్ గుర్తింపు కోసం ఇది AST-ఆధారిత వికీటెక్స్ట్ పార్సింగ్‌ను అందిస్తుంది. దానిని కంపైల్ చేయలేకపోతే (C కంపైలర్ అందుబాటులో లేకపోతే), ఈ టూల్ స్వయంచాలకంగా regex-ఆధారిత పార్సింగ్‌కు మారుతుంది.
+mwparserfromhell ఒక తప్పనిసరి డిపెండెన్సీ. ఖచ్చితమైన టెంప్లేట్, శీర్షిక మరియు వికీలింక్ గుర్తింపు కోసం ఇది AST-ఆధారిత వికీటెక్స్ట్ పార్సింగ్‌ను అందిస్తుంది.
 
 అభివృద్ధి కోసం:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 వికీటెక్స్ట్ ఫైల్‌ల డైరెక్టరీని బ్యాచ్ ఆడిట్ చేయండి:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API తనిఖీలను దాటవేయండి (ఆఫ్‌లైన్ మోడ్):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### స్థానికీకరణ
 
-CLI సహాయం, డయాగ్నస్టిక్స్ మరియు టెక్స్ట్/HTML నివేదిక క్రోమ్ ఎటువంటి అదనపు డిపెండెన్సీలు లేకుండా 45 లోకేల్స్‌కు (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) మద్దతు ఇస్తాయి. నిర్ధారణ `--lang` (ఇది Wikipedia ఎడిషన్‌ను ఎంచుకునే `--language` కంటే భిన్నమైనది), ఆపై `LC_ALL`, `LC_MESSAGES`, మరియు `LANG`లను తనిఖీ చేసి, చివరకు `en`కు తిరిగి వస్తుంది. JSON అవుట్‌పుట్ కీలు మరియు వికీటెక్స్ట్ టెంప్లేట్‌లు మారకుండా అలాగే ఉంటాయి.
+CLI సహాయం, డయాగ్నస్టిక్స్ మరియు టెక్స్ట్/HTML నివేదిక క్రోమ్ ఎటువంటి అదనపు డిపెండెన్సీలు లేకుండా 48 లోకేల్స్‌కు (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) మద్దతు ఇస్తాయి. నిర్ధారణ `--lang` (ఇది Wikipedia ఎడిషన్‌ను ఎంచుకునే `--language` కంటే భిన్నమైనది), ఆపై `LC_ALL`, `LC_MESSAGES`, మరియు `LANG`లను తనిఖీ చేసి, చివరకు `en`కు తిరిగి వస్తుంది. JSON అవుట్‌పుట్ కీలు మరియు వికీటెక్స్ట్ టెంప్లేట్‌లు మారకుండా అలాగే ఉంటాయి.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

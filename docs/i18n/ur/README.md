@@ -76,7 +76,7 @@ Wikipedia مضامین کے لیے ابتدائی مرحلے کا [Manual of Sty
 pip install .
 ```
 
-mwparserfromhell ایک لازمی انحصار ہے۔ یہ درست ٹیمپلیٹ، سرخی، اور وکی لنک کی شناخت کے لیے AST پر مبنی وکی ٹیکسٹ پارسنگ فراہم کرتا ہے۔ اگر اسے کمپائل نہ کیا جا سکے (کوئی C کمپائلر دستیاب نہ ہو)، تو ٹول خودکار طور پر regex پر مبنی پارسنگ پر منتقل ہو جاتا ہے۔
+mwparserfromhell ایک لازمی انحصار ہے۔ یہ درست ٹیمپلیٹ، سرخی، اور وکی لنک کی شناخت کے لیے AST پر مبنی وکی ٹیکسٹ پارسنگ فراہم کرتا ہے۔
 
 ترقی کے لیے:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 وکی ٹیکسٹ فائلوں کی ایک ڈائریکٹری کا بیچ آڈٹ کریں:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API چیکس نظر انداز کریں (آف لائن موڈ):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### لوکلائزیشن
 
-CLI مدد، تشخیصات، اور ٹیکسٹ/HTML رپورٹ کے ظاہری عناصر (chrome) بغیر کسی اضافی انحصار کے 45 لوکیلز (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) کی معاونت کرتے ہیں۔ لوکیل کی شناخت پہلے `--lang` (جو `--language` سے مختلف ہے، جو Wikipedia ایڈیشن منتخب کرتا ہے)، پھر `LC_ALL`، `LC_MESSAGES`، اور `LANG` کو چیک کرتی ہے، اور آخر میں `en` پر واپس آتی ہے۔ JSON آؤٹ پٹ کیز اور وکی ٹیکسٹ ٹیمپلیٹس غیر متبدل رہتے ہیں۔
+CLI مدد، تشخیصات، اور ٹیکسٹ/HTML رپورٹ کے ظاہری عناصر (chrome) بغیر کسی اضافی انحصار کے 48 لوکیلز (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) کی معاونت کرتے ہیں۔ لوکیل کی شناخت پہلے `--lang` (جو `--language` سے مختلف ہے، جو Wikipedia ایڈیشن منتخب کرتا ہے)، پھر `LC_ALL`، `LC_MESSAGES`، اور `LANG` کو چیک کرتی ہے، اور آخر میں `en` پر واپس آتی ہے۔ JSON آؤٹ پٹ کیز اور وکی ٹیکسٹ ٹیمپلیٹس غیر متبدل رہتے ہیں۔
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

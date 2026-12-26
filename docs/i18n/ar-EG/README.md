@@ -76,7 +76,7 @@
 pip install .
 ```
 
-مكتبة mwparserfromhell اعتمادية أساسية. بتوفر تحليل للـ wikitext مبني على AST عشان تلقط القوالب والعناوين وروابط الويكي بدقة. لو مقدرتش تتبني (مفيش مترجم C متاح)، الأداة بتحول لوحدها تلقائياً للتحليل بـ regex.
+مكتبة mwparserfromhell اعتمادية أساسية. بتوفر تحليل للـ wikitext مبني على AST عشان تلقط القوالب والعناوين وروابط الويكي بدقة.
 
 للتطوير:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 راجع مجلد كامل فيه ملفات wikitext مرة واحدة:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 اتخطى فحوصات الـ API (وضع الأوفلاين):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### الترجمة واللغات (Localization)
 
-مساعدة سطر الأوامر، رسائل التشخيص، وواجهة التقارير النصية والـ HTML بتدعم 45 لغة ومحلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) من غير أي اعتماديات إضافية. تحديد اللغة بيدور الأول في `--lang` (وده مختلف عن `--language` اللي بيختار نسخة Wikipedia)، بعد كده `LC_ALL` و`LC_MESSAGES` و`LANG`، وبيرجع لـ `en` لو مفيش. مفاتيح مخرجات JSON وقوالب الـ wikitext بتفضل زي ما هي.
+مساعدة سطر الأوامر، رسائل التشخيص، وواجهة التقارير النصية والـ HTML بتدعم 48 لغة ومحلية (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) من غير أي اعتماديات إضافية. تحديد اللغة بيدور الأول في `--lang` (وده مختلف عن `--language` اللي بيختار نسخة Wikipedia)، بعد كده `LC_ALL` و`LC_MESSAGES` و`LANG`، وبيرجع لـ `en` لو مفيش. مفاتيح مخرجات JSON وقوالب الـ wikitext بتفضل زي ما هي.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

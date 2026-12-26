@@ -76,7 +76,7 @@ Ang bawat pagsusuri ay nagbubunga ng isyung may antas ng kalubhaan (low/medium/h
 pip install .
 ```
 
-Kinakailangang dependency ang mwparserfromhell. Nagbibigay ito ng pag-parse ng wikitext na nakabatay sa AST para sa tumpak na pagtukoy ng template, heading, at wikilink. Kung hindi ito ma-compile (walang available na C compiler), awtomatikong bumabalik ang tool sa pag-parse na nakabatay sa regex.
+Kinakailangang dependency ang mwparserfromhell. Nagbibigay ito ng pag-parse ng wikitext na nakabatay sa AST para sa tumpak na pagtukoy ng template, heading, at wikilink.
 
 Para sa pag-develop:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Sabay-sabay na i-audit ang isang direktoryo ng mga wikitext file:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 Laktawan ang mga pagsusuri sa API (offline mode):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Localization
 
-Sinusuportahan ng tulong sa CLI, mga diagnostic, at teksto/HTML na report chrome ang 45 locale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) nang walang dagdag na dependency. Sinusuri ng pagresolba ang `--lang` (iba sa `--language`, na pumipili ng edisyon ng Wikipedia), pagkatapos ay `LC_ALL`, `LC_MESSAGES`, at `LANG`, at bumabalik sa `en`. Nananatiling hindi nagbabago ang mga JSON output key at wikitext template.
+Sinusuportahan ng tulong sa CLI, mga diagnostic, at teksto/HTML na report chrome ang 48 locale (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) nang walang dagdag na dependency. Sinusuri ng pagresolba ang `--lang` (iba sa `--language`, na pumipili ng edisyon ng Wikipedia), pagkatapos ay `LC_ALL`, `LC_MESSAGES`, at `LANG`, at bumabalik sa `en`. Nananatiling hindi nagbabago ang mga JSON output key at wikitext template.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

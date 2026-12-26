@@ -76,7 +76,7 @@ Wikipedia 記事向けの一次スクリーニング用 [Manual of Style](https:
 pip install .
 ```
 
-mwparserfromhell は必須の依存関係です。テンプレート、見出し、ウィキリンクを正確に検出するための AST ベースのウィキテキスト解析を提供します。コンパイルできない場合（C コンパイラが利用できない場合）、ツールは自動的に正規表現ベースの解析にフォールバックします。
+mwparserfromhell は必須の依存関係です。テンプレート、見出し、ウィキリンクを正確に検出するための AST ベースのウィキテキスト解析を提供します。
 
 開発用インストール:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 ウィキテキストファイルのディレクトリを一括監査する:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API チェックをスキップする（オフラインモード）:
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### ローカライズ
 
-CLI のヘルプ、診断メッセージ、およびテキスト/HTML レポートの表示枠は、追加の依存関係なしで 45 ロケール（`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`）に対応しています。解決時は `--lang`（Wikipedia の言語版を選択する `--language` とは別です）、次に `LC_ALL`、`LC_MESSAGES`、`LANG` の順に確認し、`en` にフォールバックします。JSON の出力キーおよびウィキテキストのテンプレートは変更されません。
+CLI のヘルプ、診断メッセージ、およびテキスト/HTML レポートの表示枠は、追加の依存関係なしで 48 ロケール（`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`）に対応しています。解決時は `--lang`（Wikipedia の言語版を選択する `--language` とは別です）、次に `LC_ALL`、`LC_MESSAGES`、`LANG` の順に確認し、`en` にフォールバックします。JSON の出力キーおよびウィキテキストのテンプレートは変更されません。
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

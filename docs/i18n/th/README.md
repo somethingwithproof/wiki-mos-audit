@@ -76,7 +76,7 @@
 pip install .
 ```
 
-`mwparserfromhell` เป็นแพ็กเกจที่จำเป็นต้องใช้ โดยทำหน้าที่แปลง wikitext เป็น AST เพื่อตรวจจับแม่แบบ หัวข้อ และลิงก์วิกิได้อย่างแม่นยำ หากไม่สามารถคอมไพล์ได้ (ไม่มีตัวคอมไพล์ภาษา C) เครื่องมือจะสลับไปใช้การแยกวิเคราะห์ด้วย regex โดยอัตโนมัติ
+`mwparserfromhell` เป็นแพ็กเกจที่จำเป็นต้องใช้ โดยทำหน้าที่แปลง wikitext เป็น AST เพื่อตรวจจับแม่แบบ หัวข้อ และลิงก์วิกิได้อย่างแม่นยำ
 
 สำหรับการพัฒนา:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 ตรวจสอบไฟล์ wikitext เป็นชุดทั้งไดเรกทอรี:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 ข้ามการตรวจสอบผ่าน API (โหมดออฟไลน์):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### การรองรับหลายภาษา (Localization)
 
-ข้อความช่วยเหลือของ CLI, ข้อความวินิจฉัย และส่วนประกอบหน้าต่างรายงานแบบข้อความ/HTML รองรับ 45 ภาษา (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) โดยไม่ต้องติดตั้งแพ็กเกจเพิ่มเติม การตรวจสอบภาษาจะเช็ก `--lang` (แยกต่างหากจาก `--language` ที่ใช้เลือกภาษาของฉบับ Wikipedia) ตามด้วย `LC_ALL`, `LC_MESSAGES` และ `LANG` และใช้ `en` เป็นค่าเริ่มต้น ส่วนคีย์ผลลัพธ์ JSON และแม่แบบ wikitext จะยังคงเดิมไม่เปลี่ยนแปลง
+ข้อความช่วยเหลือของ CLI, ข้อความวินิจฉัย และส่วนประกอบหน้าต่างรายงานแบบข้อความ/HTML รองรับ 48 ภาษา (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) โดยไม่ต้องติดตั้งแพ็กเกจเพิ่มเติม การตรวจสอบภาษาจะเช็ก `--lang` (แยกต่างหากจาก `--language` ที่ใช้เลือกภาษาของฉบับ Wikipedia) ตามด้วย `LC_ALL`, `LC_MESSAGES` และ `LANG` และใช้ `en` เป็นค่าเริ่มต้น ส่วนคีย์ผลลัพธ์ JSON และแม่แบบ wikitext จะยังคงเดิมไม่เปลี่ยนแปลง
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

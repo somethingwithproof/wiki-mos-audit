@@ -76,7 +76,7 @@ Wikipedia लेखांसाठी प्रथम-टप्पा [Manual of
 pip install .
 ```
 
-mwparserfromhell हे एक आवश्यक अवलंबित्व आहे. हे अचूक टेम्पलेट, शीर्षक आणि विकिलिंक शोधासाठी AST-आधारित विकिटेक्स्ट पार्सिंग प्रदान करते. जर ते कंपाईल होऊ शकत नसेल (C कंपाइलर उपलब्ध नसल्यास), तर हे साधन आपोआप regex-आधारित पार्सिंगवर परत जाते.
+mwparserfromhell हे एक आवश्यक अवलंबित्व आहे. हे अचूक टेम्पलेट, शीर्षक आणि विकिलिंक शोधासाठी AST-आधारित विकिटेक्स्ट पार्सिंग प्रदान करते.
 
 विकासासाठी:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 विकिटेक्स्ट फाइल्सच्या डिरेक्टरीचे बॅच ऑडिट करा:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API तपासण्या वगळा (ऑफलाइन मोड):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### स्थानिकीकरण
 
-CLI मदत, निदान आणि मजकूर/HTML अहवाल क्रोम कोणत्याही अतिरिक्त अवलंबित्वाशिवाय 45 लोकेल्स (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ला समर्थन देतात. रिझोल्यूशन `--lang` (Wikipedia आवृत्ती निवडणाऱ्या `--language` पेक्षा वेगळे), नंतर `LC_ALL`, `LC_MESSAGES`, आणि `LANG` तपासते आणि शेवटी `en` वर परत येते. JSON आउटपुट की आणि विकिटेक्स्ट टेम्पलेट्स अपरिवर्तित राहतात.
+CLI मदत, निदान आणि मजकूर/HTML अहवाल क्रोम कोणत्याही अतिरिक्त अवलंबित्वाशिवाय 48 लोकेल्स (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ला समर्थन देतात. रिझोल्यूशन `--lang` (Wikipedia आवृत्ती निवडणाऱ्या `--language` पेक्षा वेगळे), नंतर `LC_ALL`, `LC_MESSAGES`, आणि `LANG` तपासते आणि शेवटी `en` वर परत येते. JSON आउटपुट की आणि विकिटेक्स्ट टेम्पलेट्स अपरिवर्तित राहतात.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt

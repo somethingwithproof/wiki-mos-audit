@@ -76,7 +76,7 @@ Jede Prüfung erzeugt ein nach Schweregrad eingestuftes Problem (niedrig/mittel/
 pip install .
 ```
 
-mwparserfromhell ist eine erforderliche Abhängigkeit. Es stellt AST-basiertes Wikitext-Parsing für eine präzise Erkennung von Vorlagen, Überschriften und Wikilinks bereit. Kann es nicht kompiliert werden (kein C-Compiler verfügbar), greift das Werkzeug automatisch auf Regex-basiertes Parsing zurück.
+mwparserfromhell ist eine erforderliche Abhängigkeit. Es stellt AST-basiertes Wikitext-Parsing für eine präzise Erkennung von Vorlagen, Überschriften und Wikilinks bereit.
 
 Für die Entwicklung:
 
@@ -107,7 +107,7 @@ wiki-mos-audit --wikitext-file article_corrected.txt
 Ein Verzeichnis von Wikitext-Dateien im Stapel prüfen:
 
 ```
-wiki-mos-audit --dir ./articles/
+wiki-mos-audit --dir ./articles/   # *.wiki, *-corrected.txt, *_corrected.txt
 ```
 
 API-Prüfungen überspringen (Offline-Modus):
@@ -177,7 +177,7 @@ wiki-mos-audit "Article" --config .wiki-mos-audit.toml
 
 ### Lokalisierung
 
-CLI-Hilfe, Diagnosemeldungen sowie Text- und HTML-Berichtsrahmen unterstützen 45 Locales (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`) ohne zusätzliche Abhängigkeiten. Die Auflösung prüft `--lang` (unterschiedlich zu `--language`, das die Wikipedia-Sprachausgabe wählt), dann `LC_ALL`, `LC_MESSAGES` und `LANG` und fällt auf `en` zurück. JSON-Ausgabeschlüssel und Wikitext-Vorlagen bleiben unverändert.
+CLI-Hilfe, Diagnosemeldungen sowie Text- und HTML-Berichtsrahmen unterstützen 48 Locales (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`, `af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`, `bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`, `bs`, `hr`, `sr`) ohne zusätzliche Abhängigkeiten. Die Auflösung prüft `--lang` (unterschiedlich zu `--language`, das die Wikipedia-Sprachausgabe wählt), dann `LC_ALL`, `LC_MESSAGES` und `LANG` und fällt auf `en` zurück. JSON-Ausgabeschlüssel und Wikitext-Vorlagen bleiben unverändert.
 
 ```
 wiki-mos-audit "Article" --lang de --wikitext-file article.txt
