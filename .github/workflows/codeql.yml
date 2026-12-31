@@ -31,7 +31,7 @@ jobs:
       actions: read  # CodeQL reads workflow run metadata
       contents: read  # check out the code
       security-events: write  # upload results to code scanning
-    uses: somethingwithproof/.github/.github/workflows/codeql.yml@110dcf903fe4824a8844bc9c320ae3f99805f8f7  # v1.1.0
+    uses: somethingwithproof/.github/.github/workflows/codeql.yml@fcd18101a06ef985de4da8fd628675c26c36758b  # v2.0.0
     with:
       languages: '["python"]'
       timeout-minutes: 20
